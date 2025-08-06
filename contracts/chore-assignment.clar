@@ -343,7 +343,7 @@
         (member-list (if (is-eq (len (get member-list current-rotation)) u0) member-ids (get member-list current-rotation)))
         (list-length (len member-list))
         (next-index (if (< (+ current-index u1) list-length) (+ current-index u1) u0))
-        (next-member-id (unwrap! (element-at member-list next-index) ERR_MEMBER_NOT_FOUND)))
+        (next-assignee-id (unwrap! (element-at member-list next-index) ERR_MEMBER_NOT_FOUND)))
 
     (asserts! (is-household-admin tx-sender) ERR_NOT_AUTHORIZED)
     (asserts! (> list-length u0) ERR_INVALID_PARAMETERS)
@@ -355,7 +355,7 @@
     )
 
     ;; Create new assignment
-    (assign-chore chore-id next-member-id)
+    (assign-chore chore-id next-assignee-id)
   )
 )
 
